@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF&E Procurement & Sourcing | Atelier Sabonyte Dubai</title>
+    <meta name="description"
+        content="Dubai-based FF&E procurement consultancy supporting hospitality, commercial and residential projects with furniture, lighting, carpets, artworks and bespoke solutions.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@200;300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --color-cream: #F7F5F0;
+            --color-sand: #E8E4DC;
+            --color-stone: #C4BFB4;
+            --color-taupe: #8A8479;
+            --color-charcoal: #2D2B28;
+            --color-noir: #1A1918;
+            --color-gold: #B8A67E;
+            --color-gold-light: #D4C9A8;
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Outfit', sans-serif;
+            --ease-elegant: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-cream);
+            color: var(--color-charcoal);
+            font-weight: 300;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--color-gold);
+            color: var(--color-cream);
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--color-noir);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s var(--ease-elegant), visibility 0.8s;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-text {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--color-cream);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            overflow: hidden;
+        }
+
+        .preloader-text span {
+            display: inline-block;
+            animation: slideUp 0.6s var(--ease-elegant) forwards;
+            opacity: 0;
+            transform: translateY(100%);
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 4vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--color-cream);
+            text-decoration: none;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-cream);
+            text-decoration: none;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--color-gold);
+            transition: width 0.4s var(--ease-elegant);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 24px;
+            height: 1px;
+            background: var(--color-cream);
+            transition: all 0.3s var(--ease-elegant);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--color-noir);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(135deg, transparent 40%, rgba(184, 166, 126, 0.03) 100%),
+                radial-gradient(ellipse at 80% 20%, rgba(184, 166, 126, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 80%, rgba(196, 191, 180, 0.05) 0%, transparent 40%);
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(184, 166, 126, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(184, 166, 126, 0.03) 1px, transparent 1px);
+            background-size: 80px 80px;
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            width: 100%;
+            padding: 8rem 8vw;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.7rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--color-gold);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeIn 1s var(--ease-elegant) 0.8s forwards;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 300;
+            line-height: 1.05;
+            color: var(--color-cream);
+            max-width: 900px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-title span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(60px);
+            animation: revealText 1.2s var(--ease-elegant) forwards;
+        }
+
+        .hero-title .line-2 {
+            animation-delay: 0.15s;
+        }
+
+        .hero-title .line-3 {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes revealText {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--color-stone);
+            max-width: 500px;
+            opacity: 0;
+            animation: fadeIn 1s var(--ease-elegant) 1.2s forwards;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            margin-top: 3rem;
+            opacity: 0;
+            animation: fadeIn 1s var(--ease-elegant) 1.5s forwards;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 2.5rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1px solid var(--color-gold);
+            color: var(--color-gold);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.5s var(--ease-elegant);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--color-gold);
+            transform: translateX(-101%);
+            transition: transform 0.5s var(--ease-elegant);
+        }
+
+        .btn:hover {
+            color: var(--color-noir);
+        }
+
+        .btn:hover::before {
+            transform: translateX(0);
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.4s var(--ease-elegant);
+        }
+
+        .btn:hover svg {
+            transform: translateX(4px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 4rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            color: var(--color-stone);
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeIn 1s var(--ease-elegant) 2s forwards;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--color-gold), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scaleY(0.5);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scaleY(1);
+            }
+        }
+
+        /* Section Styling */
+        section {
+            padding: 10rem 8vw;
+        }
+
+        .section-header {
+            margin-bottom: 5rem;
+        }
+
+        .section-eyebrow {
+            font-size: 0.7rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--color-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 300;
+            line-height: 1.1;
+            color: var(--color-charcoal);
+        }
+
+        .section-title.light {
+            color: var(--color-cream);
+        }
+
+        /* About Section */
+        .about {
+            background: var(--color-cream);
+            position: relative;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 8rem;
+            align-items: start;
+        }
+
+        .about-intro {
+            position: sticky;
+            top: 8rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--color-taupe);
+            margin-bottom: 2rem;
+        }
+
+        .about-text p:first-of-type {
+            font-size: 1.4rem;
+            color: var(--color-charcoal);
+            line-height: 1.6;
+        }
+
+        .founder-card {
+            margin-top: 4rem;
+            padding: 3rem;
+            background: var(--color-sand);
+            position: relative;
+        }
+
+        .founder-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 3rem;
+            right: 3rem;
+            height: 2px;
+            background: var(--color-gold);
+        }
+
+        .founder-name {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-style: italic;
+            color: var(--color-charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .founder-title {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-taupe);
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--color-noir);
+            position: relative;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(184, 166, 126, 0.05) 0%, transparent 70%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2px;
+            background: rgba(184, 166, 126, 0.1);
+        }
+
+        .service-card {
+            background: var(--color-noir);
+            padding: 4rem;
+            position: relative;
+            transition: all 0.6s var(--ease-elegant);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(184, 166, 126, 0.05) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.6s var(--ease-elegant);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--color-gold);
+            opacity: 0.3;
+            margin-bottom: 2rem;
+            transition: opacity 0.4s var(--ease-elegant);
+        }
+
+        .service-card:hover .service-number {
+            opacity: 0.6;
+        }
+
+        .service-title {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: var(--color-cream);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-desc {
+            font-size: 0.95rem;
+            color: var(--color-stone);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .service-list {
+            list-style: none;
+        }
+
+        .service-list li {
+            font-size: 0.85rem;
+            color: var(--color-taupe);
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(184, 166, 126, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .service-list li::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background: var(--color-gold);
+            border-radius: 50%;
+        }
+
+        /* Sectors Section */
+        .sectors {
+            background: var(--color-sand);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sectors-content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 6rem;
+            align-items: start;
+        }
+
+        .sector-tabs {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .sector-tab {
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--color-stone);
+            cursor: pointer;
+            transition: all 0.4s var(--ease-elegant);
+        }
+
+        .sector-tab:first-child {
+            border-top: 1px solid var(--color-stone);
+        }
+
+        .sector-tab-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 400;
+            color: var(--color-taupe);
+            transition: color 0.4s var(--ease-elegant);
+        }
+
+        .sector-tab.active .sector-tab-title,
+        .sector-tab:hover .sector-tab-title {
+            color: var(--color-charcoal);
+        }
+
+        .sector-tab-indicator {
+            width: 0;
+            height: 2px;
+            background: var(--color-gold);
+            margin-top: 1rem;
+            transition: width 0.4s var(--ease-elegant);
+        }
+
+        .sector-tab.active .sector-tab-indicator {
+            width: 60px;
+        }
+
+        .sector-details {
+            position: relative;
+        }
+
+        .sector-panel {
+            display: none;
+        }
+
+        .sector-panel.active {
+            display: block;
+            animation: fadeSlideIn 0.6s var(--ease-elegant);
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .sector-panel-content {
+            padding: 3rem;
+            background: var(--color-cream);
+        }
+
+        .sector-panel-title {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            color: var(--color-charcoal);
+            margin-bottom: 1.5rem;
+        }
+
+        .sector-panel-desc {
+            color: var(--color-taupe);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .sector-types {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .sector-type {
+            padding: 1rem 1.5rem;
+            background: var(--color-sand);
+            font-size: 0.9rem;
+            color: var(--color-charcoal);
+        }
+
+        /* Projects Section */
+        .projects {
+            background: var(--color-cream);
+        }
+
+        .projects-intro {
+            max-width: 700px;
+            margin-bottom: 5rem;
+        }
+
+        .projects-intro p {
+            font-size: 1.2rem;
+            color: var(--color-taupe);
+            line-height: 1.8;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .project-card {
+            position: relative;
+            aspect-ratio: 3/4;
+            background: var(--color-sand);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .project-image {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--color-stone) 0%, var(--color-sand) 100%);
+            transition: transform 0.8s var(--ease-elegant);
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26, 25, 24, 0.9) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+        }
+
+        .project-sector {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-gold);
+            margin-bottom: 0.8rem;
+        }
+
+        .project-name {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            color: var(--color-cream);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-location {
+            font-size: 0.85rem;
+            color: var(--color-stone);
+        }
+
+        .project-scope {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: var(--color-taupe);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s var(--ease-elegant);
+        }
+
+        .project-card:hover .project-scope {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* CTA Section */
+        .cta {
+            background: var(--color-charcoal);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(ellipse at center, rgba(184, 166, 126, 0.08) 0%, transparent 50%);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            color: var(--color-cream);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-text {
+            font-size: 1.1rem;
+            color: var(--color-stone);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--color-noir);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 0;
+        }
+
+        .contact-info {
+            padding: 8rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-title {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 300;
+            color: var(--color-cream);
+            margin-bottom: 2rem;
+        }
+
+        .contact-desc {
+            font-size: 1.1rem;
+            color: var(--color-stone);
+            margin-bottom: 4rem;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .contact-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-gold);
+        }
+
+        .contact-value {
+            font-size: 1.1rem;
+            color: var(--color-cream);
+        }
+
+        .contact-value a {
+            color: var(--color-cream);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-value a:hover {
+            color: var(--color-gold);
+        }
+
+        .contact-form-wrapper {
+            background: var(--color-charcoal);
+            padding: 8rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-title {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: var(--color-cream);
+            margin-bottom: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-stone);
+            margin-bottom: 0.8rem;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 1rem 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--color-taupe);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--color-cream);
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--color-gold);
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: var(--color-taupe);
+        }
+
+        .form-textarea {
+            resize: none;
+            height: 120px;
+        }
+
+        .form-submit {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-noir);
+            padding: 4rem 8vw;
+            border-top: 1px solid rgba(184, 166, 126, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-cream);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .footer-links a {
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-stone);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-gold);
+        }
+
+        .footer-copy {
+            font-size: 0.75rem;
+            color: var(--color-taupe);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+
+            .about-content,
+            .sectors-content {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+
+            .about-intro {
+                position: static;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info,
+            .contact-form-wrapper {
+                padding: 5rem 8vw;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            section {
+                padding: 6rem 6vw;
+            }
+
+            .hero-content {
+                padding: 6rem 6vw;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sector-types {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.5rem;
+            }
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s var(--ease-elegant);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-delay-4 {
+            transition-delay: 0.4s;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader-text">
+            <span style="animation-delay: 0.1s">A</span><span style="animation-delay: 0.15s">t</span><span
+                style="animation-delay: 0.2s">e</span><span style="animation-delay: 0.25s">l</span><span
+                style="animation-delay: 0.3s">i</span><span style="animation-delay: 0.35s">e</span><span
+                style="animation-delay: 0.4s">r</span><span style="animation-delay: 0.5s">&nbsp;</span><span
+                style="animation-delay: 0.55s">S</span><span style="animation-delay: 0.6s">a</span><span
+                style="animation-delay: 0.65s">b</span><span style="animation-delay: 0.7s">o</span><span
+                style="animation-delay: 0.75s">n</span><span style="animation-delay: 0.8s">y</span><span
+                style="animation-delay: 0.85s">t</span><span style="animation-delay: 0.9s">e</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">Atelier Sabonyte</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#sectors">Sectors</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <p class="hero-eyebrow">FF&E Procurement & Sourcing Consultancy</p>
+            <h1 class="hero-title">
+                <span class="line-1">Bridging</span><br>
+                <span class="line-2">Design Intent</span><br>
+                <span class="line-3">With Delivery</span>
+            </h1>
+            <p class="hero-subtitle">Dubai-based FF&E consultancy supporting hospitality, commercial and residential
+                projects across the Middle East and beyond.</p>
+            <div class="hero-cta">
+                <a href="#contact" class="btn">
+                    <span>Start a Project</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-intro">
+                <div class="section-header">
+                    <p class="section-eyebrow">About the Studio</p>
+                    <h2 class="section-title reveal">A Strategic<br>Partner in<br>Procurement</h2>
+                </div>
+                <div class="founder-card reveal reveal-delay-2">
+                    <p class="founder-name">Jolita Sabonyte</p>
+                    <p class="founder-title">Founder & Principal</p>
+                </div>
+            </div>
+            <div class="about-text">
+                <p class="reveal">Atelier Sabonyte works alongside design studios as a trusted FF&E partner, supporting
+                    specification, sourcing, budget alignment, and coordination through to execution.</p>
+                <p class="reveal reveal-delay-1">We support interior designers, end users, developers and operators with
+                    furniture, lighting, carpets, artworks, and custom kitchens across hospitality, residential, and
+                    commercial projects. Our strength lies in bridging design intent with reliable delivery, offering
+                    both bespoke, high-end solutions and carefully value-engineered alternatives where required.</p>
+                <p class="reveal reveal-delay-2">With a global network of trusted manufacturers across the UAE, Europe
+                    and Asia, Atelier Sabonyte acts as a strategic partner from early-stage specification through to
+                    production and delivery.</p>
+                <p class="reveal reveal-delay-3">Our core principles are to help you overcome time constraints and
+                    provide you with innovative, functional and cost-effective furniture collections to suit every style
+                    and taste. We are passionate about what we do and deeply value authentic and unique designs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <p class="section-eyebrow">Our Services</p>
+            <h2 class="section-title light reveal">Comprehensive<br>FF&E Solutions</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-number">01</div>
+                <h3 class="service-title">FF&E Procurement<br>& Consultancy</h3>
+                <p class="service-desc">Furniture, lighting, carpets, decorative accessories and outdoor solutions
+                    sourced and specified to meet design, performance and budget requirements.</p>
+                <ul class="service-list">
+                    <li>Indoor & Outdoor Furniture</li>
+                    <li>Lighting Solutions</li>
+                    <li>Carpets & Rugs</li>
+                    <li>Artworks & Decorative Accessories</li>
+                </ul>
+            </div>
+            <div class="service-card reveal reveal-delay-1">
+                <div class="service-number">02</div>
+                <h3 class="service-title">Bespoke & Custom<br>Solutions</h3>
+                <p class="service-desc">Custom-made furniture, tailored joinery solutions and special finishes developed
+                    in collaboration with trusted manufacturers locally and worldwide.</p>
+                <ul class="service-list">
+                    <li>Custom-Made Furniture</li>
+                    <li>Joinery & Custom Kitchens</li>
+                    <li>Special Finishes & Materials</li>
+                    <li>Production across UAE, Europe & Asia</li>
+                </ul>
+            </div>
+            <div class="service-card reveal reveal-delay-2">
+                <div class="service-number">03</div>
+                <h3 class="service-title">Artworks &<br>Decorative Solutions</h3>
+                <p class="service-desc">Curated artworks, custom commissions, mirrors and feature pieces to enhance
+                    interiors and reflect brand identity.</p>
+                <ul class="service-list">
+                    <li>Curated Artworks</li>
+                    <li>Custom Art Commissions</li>
+                    <li>Mirrors & Wall Features</li>
+                    <li>Statues & Sculptures</li>
+                </ul>
+            </div>
+            <div class="service-card reveal reveal-delay-3">
+                <div class="service-number">04</div>
+                <h3 class="service-title">Project Support<br>& Coordination</h3>
+                <p class="service-desc">BOQ review, value engineering, sampling, production monitoring and coordination
+                    with suppliers to ensure smooth execution.</p>
+                <ul class="service-list">
+                    <li>BOQ Review & Value Engineering</li>
+                    <li>Supplier Coordination</li>
+                    <li>Sampling & Mock-ups</li>
+                    <li>Logistics & Delivery Coordination</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectors Section -->
+    <section class="sectors" id="sectors">
+        <div class="section-header">
+            <p class="section-eyebrow">Sectors</p>
+            <h2 class="section-title reveal">Tailored Solutions<br>Across Industries</h2>
+        </div>
+        <p class="reveal" style="max-width: 600px; color: var(--color-taupe); margin-bottom: 4rem;">Each project is
+            approached with a tailored sourcing strategy aligned to the client's design vision and commercial
+            objectives.</p>
+        <div class="sectors-content">
+            <div class="sector-tabs">
+                <div class="sector-tab active" data-sector="hospitality">
+                    <h3 class="sector-tab-title">Hospitality</h3>
+                    <div class="sector-tab-indicator"></div>
+                </div>
+                <div class="sector-tab" data-sector="commercial">
+                    <h3 class="sector-tab-title">Commercial</h3>
+                    <div class="sector-tab-indicator"></div>
+                </div>
+                <div class="sector-tab" data-sector="residential">
+                    <h3 class="sector-tab-title">Residential</h3>
+                    <div class="sector-tab-indicator"></div>
+                </div>
+            </div>
+            <div class="sector-details">
+                <div class="sector-panel active" id="hospitality">
+                    <div class="sector-panel-content">
+                        <h4 class="sector-panel-title">Hospitality FF&E Solutions</h4>
+                        <p class="sector-panel-desc">Premium FF&E procurement and sourcing for the hospitality industry,
+                            delivering furniture, lighting, carpets and artworks that elevate guest experiences and
+                            reinforce brand identity.</p>
+                        <div class="sector-types">
+                            <div class="sector-type">Hotels & Resorts</div>
+                            <div class="sector-type">F&B Venues</div>
+                            <div class="sector-type">Branded Residences</div>
+                            <div class="sector-type">Spa & Wellness</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sector-panel" id="commercial">
+                    <div class="sector-panel-content">
+                        <h4 class="sector-panel-title">Commercial FF&E Solutions</h4>
+                        <p class="sector-panel-desc">Strategic FF&E sourcing and procurement for commercial environments
+                            that balance aesthetics, functionality and budget efficiency.</p>
+                        <div class="sector-types">
+                            <div class="sector-type">Corporate Offices</div>
+                            <div class="sector-type">Retail Spaces</div>
+                            <div class="sector-type">Mixed-Use Developments</div>
+                            <div class="sector-type">Co-Working Spaces</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sector-panel" id="residential">
+                    <div class="sector-panel-content">
+                        <h4 class="sector-panel-title">Residential FF&E Solutions</h4>
+                        <p class="sector-panel-desc">Bespoke furniture procurement and custom solutions for discerning
+                            residential clients, from luxury villas to high-end apartments.</p>
+                        <div class="sector-types">
+                            <div class="sector-type">Luxury Villas</div>
+                            <div class="sector-type">High-End Apartments</div>
+                            <div class="sector-type">Private Residences</div>
+                            <div class="sector-type">Turnkey Projects</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="section-header">
+            <p class="section-eyebrow">Selected Work</p>
+            <h2 class="section-title reveal">Featured<br>Projects</h2>
+        </div>
+        <div class="projects-intro reveal">
+            <p>Worked across hospitality and mixed-use developments in the Middle East, collaborating with designers,
+                developers and operators on premium projects.</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card reveal">
+                <div class="project-image"
+                    style="background-image: url('public/images/jumeirah-marsa.jpg'); background-size: cover; background-position: center;">
+                </div>
+                <div class="project-overlay">
+                    <span class="project-sector">Hospitality</span>
+                    <h3 class="project-name">Jumeirah Marsa Al Arab</h3>
+                    <p class="project-location">Dubai, UAE</p>
+                    <p class="project-scope">FF&E & Custom Furniture</p>
+                </div>
+            </div>
+            <div class="project-card reveal reveal-delay-1">
+                <div class="project-image"
+                    style="background-image: url('public/images/luxury-resort.jpg'); background-size: cover; background-position: center;">
+                </div>
+                <div class="project-overlay">
+                    <span class="project-sector">Hospitality</span>
+                    <h3 class="project-name">Luxury Resort & Spa</h3>
+                    <p class="project-location">Abu Dhabi, UAE</p>
+                    <p class="project-scope">Lighting, Carpets & Artworks</p>
+                </div>
+            </div>
+            <div class="project-card reveal reveal-delay-2">
+                <div class="project-image"
+                    style="background-image: url('public/images/mixed-use.jpg'); background-size: cover; background-position: center;">
+                </div>
+                <div class="project-overlay">
+                    <span class="project-sector">Commercial</span>
+                    <h3 class="project-name">Mixed-Use Development</h3>
+                    <p class="project-location">Riyadh, KSA</p>
+                    <p class="project-scope">Complete FF&E Procurement</p>
+                </div>
+            </div>
+            <div class="project-card reveal reveal-delay-3">
+                <div class="project-image"
+                    style="background-image: url('public/images/private-villa.jpg'); background-size: cover; background-position: center;">
+                </div>
+                <div class="project-overlay">
+                    <span class="project-sector">Residential</span>
+                    <h3 class="project-name">Private Villa</h3>
+                    <p class="project-location">Palm Jumeirah, Dubai</p>
+                    <p class="project-scope">Bespoke Furniture & Joinery</p>
+                </div>
+            </div>
+            <div class="project-card reveal reveal-delay-4">
+                <div class="project-image"
+                    style="background-image: url('public/images/boutique-hotel.jpg'); background-size: cover; background-position: center;">
+                </div>
+                <div class="project-overlay">
+                    <span class="project-sector">Hospitality</span>
+                    <h3 class="project-name">Boutique Hotel</h3>
+                    <p class="project-location">Muscat, Oman</p>
+                    <p class="project-scope">FF&E Consultancy</p>
+                </div>
+            </div>
+            <div class="project-card reveal reveal-delay-4">
+                <div class="project-image"
+                    style="background-image: url('public/images/corporate-hq.jpg'); background-size: cover; background-position: center;">
+                </div>
+                <div class="project-overlay">
+                    <span class="project-sector">Commercial</span>
+                    <h3 class="project-name">Corporate Headquarters</h3>
+                    <p class="project-location">DIFC, Dubai</p>
+                    <p class="project-scope">Furniture & Lighting</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-content reveal">
+            <h2 class="cta-title">Let's Collaborate</h2>
+            <p class="cta-text">If there's anything you're currently sourcing or if you need support on upcoming
+                projects, we'd be happy to assist. Share your BOQ, drawings, or specifications, and we'll prepare a
+                tailored proposal for your review.</p>
+            <a href="#contact" class="btn">
+                <span>Send Enquiry</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-info">
+            <h2 class="contact-title">Get in Touch</h2>
+            <p class="contact-desc">Ready to discuss your project? Reach out to explore how we can support your FF&E
+                requirements from specification through to delivery.</p>
+            <div class="contact-details">
+                <div class="contact-item">
+                    <span class="contact-label">Email</span>
+                    <span class="contact-value"><a
+                            href="mailto:info@ateliersabonyte.com">info@ateliersabonyte.com</a></span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">Location</span>
+                    <span class="contact-value">Dubai, United Arab Emirates</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">Website</span>
+                    <span class="contact-value"><a href="https://www.ateliersabonyte.com"
+                            target="_blank">www.ateliersabonyte.com</a></span>
+                </div>
+            </div>
+        </div>
+        <div class="contact-form-wrapper">
+            <h3 class="form-title">Send an Enquiry</h3>
+            <form id="contact-form">
+                <div class="form-group">
+                    <label class="form-label" for="name">Name</label>
+                    <input type="text" id="name" class="form-input" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="email">Email</label>
+                    <input type="email" id="email" class="form-input" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="project">Project Type</label>
+                    <input type="text" id="project" class="form-input"
+                        placeholder="Hospitality, Commercial, Residential">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="message">Message</label>
+                    <textarea id="message" class="form-textarea"
+                        placeholder="Tell us about your project or attach your BOQ..."></textarea>
+                </div>
+                <button type="submit" class="btn form-submit">
+                    <span>Submit Enquiry</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Atelier Sabonyte</div>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#sectors">Sectors</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-copy">© 2026 Atelier Sabonyte. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.preloader').classList.add('hidden');
+            }, 2000);
+        });
+
+        // Scroll reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Sector tabs
+        const sectorTabs = document.querySelectorAll('.sector-tab');
+        const sectorPanels = document.querySelectorAll('.sector-panel');
+
+        sectorTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const sector = tab.dataset.sector;
+
+                sectorTabs.forEach(t => t.classList.remove('active'));
+                sectorPanels.forEach(p => p.classList.remove('active'));
+
+                tab.classList.add('active');
+                document.getElementById(sector).classList.add('active');
+            });
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Thank you for your enquiry. We will be in touch shortly.');
+            this.reset();
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+    </script>
+</body>
+
+</html>
